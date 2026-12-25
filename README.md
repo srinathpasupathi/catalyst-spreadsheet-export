@@ -1,4 +1,4 @@
-# Spreadsheet export
+# Spreadsheet export on Catalyst by Zoho
 
 An API that exports Data Store rows to a real .xlsx file from a background job, built on Catalyst by Zoho.
 
@@ -260,6 +260,15 @@ Measured on 25 December 2026 in the Development environment, India data centre, 
 - **Run live:** both functions, exports of 6,200 to 26,000 rows compared with the table cell by cell, exports while rows were added, changed and deleted, 20 overlapping requests for one export, bad and unauthenticated requests, the row and file size limits, the clean-up after a failed export, and a signed link before and after it expired.
 - **Tested only locally**, with 40 automated tests: retries after a dropped connection, the time limit, the `apostrophe` guard, and dates other than `CREATEDTIME`. These tests run the real `@zcatalyst` packages against a fake network.
 - **Not tested:** more than 26,000 rows on Catalyst, the deletion after `KEEP_HOURS`, the Production environment, and opening the file in Excel itself. The files were read with openpyxl.
+
+## Related examples
+
+- [catalyst-order-inventory](https://github.com/srinathpasupathi/catalyst-order-inventory): sell stock without overselling
+- [catalyst-receipt-ocr](https://github.com/srinathpasupathi/catalyst-receipt-ocr): read receipts and send unclear ones to a person
+- [catalyst-appointment-booking](https://github.com/srinathpasupathi/catalyst-appointment-booking): take bookings without double booking
+- [catalyst-expense-approvals](https://github.com/srinathpasupathi/catalyst-expense-approvals): submit, approve and reject expenses with an audit trail
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
