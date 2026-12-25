@@ -30,7 +30,7 @@
 - Pass `{ scope: 'admin' }` to `zcAuth.init`. A job has no signed-in user. Always pass the app to the service class, so calls run with the scope you chose.
 - Job params are strings. `job_name` takes letters, digits and underscores.
 - `getRemainingExecutionTimeMs()` may be a number or a string, so convert it. Never log the context: it holds credentials.
-- One SELECT returns 300 rows at most, also without a LIMIT and without a warning.
+- One SELECT returns 300 rows at most by default, also without a LIMIT and without a warning.
 - ROWID order is not insertion order. Treat ROWID as text or BigInt, never as a number.
 - `CREATEDTIME` looks like `2026-12-25 08:40:07:706`, in the project's time zone.
 - Integer columns come back as strings, and booleans as `true` or `"true"`.
@@ -51,3 +51,7 @@
 - An empty `EXPORT_API_KEY` must reject every request.
 - Log `code` and `message` only, never a whole error.
 - Never commit `catalyst-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

@@ -229,7 +229,7 @@ An empty Node.js process starts at about 48 MB. Rows are written page by page, s
 The other limits:
 
 - **Function memory** is [128 to 512 MB, 256 by default](https://docs.catalyst.zoho.com/en/cli/v1/working-with-functions/configure-function-memory/).
-- **A job has [15 minutes](https://docs.catalyst.zoho.com/en/faq/serverless/functions-exec-limit/).** Pages are read one after the other, so 100,000 rows are 334 queries. The largest live run so far had 26,000 rows. The job stops with `out_of_time` when 2 minutes are left.
+- **A job has [15 minutes](https://docs.catalyst.zoho.com/en/faq/serverless/functions-exec-limit/) by default.** Pages are read one after the other, so 100,000 rows are 334 queries. The largest live run so far had 26,000 rows. The job stops with `out_of_time` when 2 minutes are left.
 - **The file is written to the temporary folder first.** I found no public page that says how much space a function has there. `MAX_FILE_MB` keeps it bounded.
 - **Uploads are limited to 100 MB here**, because the [docs](https://docs.catalyst.zoho.com/en/sdk/javascript/v1/cloudscale/stratus/upload-object/) recommend a multipart upload from that size.
 - **Excel allows [1,048,576 rows per sheet and 32,767 characters per cell](https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3).** One row is the header. A longer value stops the export instead of being cut off.
@@ -238,7 +238,7 @@ The other limits:
 
 - **The unique constraints on `ExportId` are what make this safe.** In both tables, the first insert wins and the others stop. Measured on 25 December 2026 in the Development environment: of 20 overlapping inserts with the same unique value, 1 went in, in every run. That's an observation, not a documented guarantee. You [can't change that setting](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/) after the column is made.
 - **Don't replace those inserts with `UPDATE ... WHERE status = 'queued'`.** A conditional UPDATE is not a lock; use an insert into a unique column.
-- **A ZCQL query without a LIMIT returns 300 rows and no warning.** Offsets in `LIMIT` also start at 1, not 0. This code doesn't use offsets.
+- **By default, a ZCQL query without a LIMIT returns 300 rows and no warning.** Offsets in `LIMIT` also start at 1, not 0. This code doesn't use offsets.
 - **Numbers with more than 15 digits are written as text.** Excel would change the last digits. That is also why the ROWID column is text.
 - **Dates have no time zone.** They show what Data Store returns.
 - **On Node 20, `npm install` without exact versions gives you the wrong SDK.** The 1.x `@zcatalyst` packages need Node 22, so npm quietly picks an old 0.0.x release instead. The versions here are pinned, and a test checks them.
@@ -260,6 +260,10 @@ Measured on 25 December 2026 in the Development environment, India data centre, 
 - **Run live:** both functions, exports of 6,200 to 26,000 rows compared with the table cell by cell, exports while rows were added, changed and deleted, 20 overlapping requests for one export, bad and unauthenticated requests, the row and file size limits, the clean-up after a failed export, and a signed link before and after it expired.
 - **Tested only locally**, with 40 automated tests: retries after a dropped connection, the time limit, the `apostrophe` guard, and dates other than `CREATEDTIME`. These tests run the real `@zcatalyst` packages against a fake network.
 - **Not tested:** more than 26,000 rows on Catalyst, the deletion after `KEEP_HOURS`, the Production environment, and opening the file in Excel itself. The files were read with openpyxl.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
