@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "targets": ["export_api", "export_job"],
+    "source": "functions"
+  }
+}

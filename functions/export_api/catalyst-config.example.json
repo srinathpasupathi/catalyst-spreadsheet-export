@@ -1,0 +1,16 @@
+{
+  "deployment": {
+    "name": "export_api",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "EXPORT_API_KEY": "replace-with-a-long-random-value",
+      "STRATUS_BUCKET": "replace-with-your-bucket-name",
+      "JOB_POOL": "exports",
+      "LINK_TTL_SECONDS": "900"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

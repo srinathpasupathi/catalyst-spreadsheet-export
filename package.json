@@ -1,0 +1,20 @@
+{
+  "name": "catalyst-spreadsheet-export",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export Data Store rows to an .xlsx file from a job on Catalyst by Zoho.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "measure": "node tools/measure.js"
+  },
+  "devDependencies": {
+    "@zcatalyst/auth": "1.0.1",
+    "@zcatalyst/datastore": "1.0.0",
+    "@zcatalyst/job-scheduling": "1.0.1",
+    "@zcatalyst/stratus": "1.1.1",
+    "fflate": "0.8.3",
+    "yazl": "3.3.1"
+  }
+}

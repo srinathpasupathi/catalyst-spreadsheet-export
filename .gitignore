@@ -1,0 +1,9 @@
+node_modules/
+.catalystrc
+.build/
+.catalyst/
+*.log
+.env
+catalyst-config.json
+REPO.json
+.DS_Store

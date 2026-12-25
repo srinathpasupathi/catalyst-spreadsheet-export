@@ -1,0 +1,18 @@
+{
+  "deployment": {
+    "name": "export_job",
+    "stack": "node24",
+    "type": "job",
+    "memory": 512,
+    "env_variables": {
+      "STRATUS_BUCKET": "replace-with-your-bucket-name",
+      "MAX_ROWS": "100000",
+      "MAX_FILE_MB": "50",
+      "KEEP_HOURS": "72",
+      "FORMULA_GUARD": "text"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}
